@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsi Praktikum Kecerdasan Buatan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #111827;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin-bottom: 8px;
+      font-size: 34px;
+    }
+
+    .header p {
+      color: #dbeafe;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #374151;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border-left: 6px solid #2563eb;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: white;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .green { background: #16a34a; }
+    .yellow { background: #ca8a04; }
+    .red { background: #dc2626; }
+
+    .footer {
+      text-align: center;
+      color: #dbeafe;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Responsi Praktikum Kecerdasan Buatan</h1>
+    <p>Implementasi Sistem Fuzzy dan Sistem Pakar Berbasis Web</p>
+  </div>
+
+  <div class="grid">
+    <!-- SISTEM FUZZY -->
+    <div class="card">
+      <h2>🎓 Sistem Fuzzy Beasiswa</h2>
+      <p>Menentukan kelayakan penerima beasiswa berdasarkan IPK, penghasilan orang tua, jumlah tanggungan, dan prestasi.</p>
+
+      <label>IPK Mahasiswa</label>
+      <input type="number" id="ipk" step="0.01" min="0" max="4" placeholder="Contoh: 3.75">
+
+      <label>Penghasilan Orang Tua per Bulan</label>
+      <select id="penghasilan">
+        <option value="90">Di bawah Rp2.000.000</option>
+        <option value="75">Rp2.000.000 - Rp4.000.000</option>
+        <option value="55">Rp4.000.000 - Rp6.000.000</option>
+        <option value="35">Di atas Rp6.000.000</option>
+      </select>
+
+      <label>Jumlah Tanggungan Keluarga</label>
+      <select id="tanggungan">
+        <option value="40">1 orang</option>
+        <option value="60">2 orang</option>
+        <option value="75">3 orang</option>
+        <option value="90">4 orang atau lebih</option>
+      </select>
+
+      <label>Prestasi Mahasiswa</label>
+      <select id="prestasi">
+        <option value="40">Tidak ada</option>
+        <option value="60">Tingkat kampus</option>
+        <option value="80">Tingkat daerah</option>
+        <option value="95">Tingkat nasional/internasional</option>
+      </select>
+
+      <button onclick="hitungFuzzy()">Proses Kelayakan</button>
+
+      <div class="result" id="hasilFuzzy">
+        Hasil akan muncul di sini.
+      </div>
+    </div>
+
+    <!-- SISTEM PAKAR -->
+    <div class="card">
+      <h2>💻 Sistem Pakar Kerusakan Laptop</h2>
+      <p>Mendiagnosa kemungkinan kerusakan laptop berdasarkan gejala yang dipilih pengguna.</p>
+
+      <label>Gejala Utama</label>
+      <select id="gejala1">
+        <option value="mati_total">Laptop mati total</option>
+        <option value="layar_hitam">Laptop menyala tapi layar hitam</option>
+        <option value="lemot">Laptop sangat lambat</option>
+        <option value="panas">Laptop cepat panas</option>
+        <option value="baterai">Baterai tidak mengisi</option>
+        <option value="wifi">WiFi tidak terdeteksi</option>
+      </select>
+
+      <label>Gejala Tambahan</label>
+      <select id="gejala2">
+        <option value="lampu_mati">Lampu indikator tidak menyala</option>
+        <option value="bunyi_beep">Ada bunyi beep</option>
+        <option value="sering_restart">Sering restart sendiri</option>
+        <option value="kipas_berisik">Kipas sangat berisik</option>
+        <option value="charger_panas">Charger cepat panas</option>
+        <option value="tidak_ada">Tidak ada gejala tambahan</option>
+      </select>
+
+      <label>Kondisi Terakhir Laptop</label>
+      <select id="kondisi">
+        <option value="normal">Sebelumnya normal</option>
+        <option value="jatuh">Pernah jatuh/terbentur</option>
+        <option value="kena_air">Terkena air</option>
+        <option value="update">Setelah update/install aplikasi</option>
+        <option value="lama">Sudah lama tidak dibersihkan</option>
+      </select>
+
+      <button onclick="diagnosaPakar()">Diagnosa Kerusakan</button>
+
+      <div class="result" id="hasilPakar">
+        Hasil diagnosa akan muncul di sini.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Dibuat untuk Responsi Praktikum Kecerdasan Buatan | Atika Cinta Khaerunnisa - H1D024109
+  </div>
+</div>
+
+<script>
+function hitungFuzzy() {
+  let ipk = parseFloat(document.getElementById("ipk").value);
+  let penghasilan = parseInt(document.getElementById("penghasilan").value);
+  let tanggungan = parseInt(document.getElementById("tanggungan").value);
+  let prestasi = parseInt(document.getElementById("prestasi").value);
+
+  if (isNaN(ipk) || ipk < 0 || ipk > 4) {
+    document.getElementById("hasilFuzzy").innerHTML = 
+      "<b>Masukkan IPK yang valid antara 0.00 sampai 4.00.</b>";
+    return;
+  }
+
+  let nilaiIpk = 0;
+
+  if (ipk >= 3.75) nilaiIpk = 95;
+  else if (ipk >= 3.25) nilaiIpk = 80;
+  else if (ipk >= 2.75) nilaiIpk = 60;
+  else nilaiIpk = 35;
+
+  let skor = (nilaiIpk * 0.35) + (penghasilan * 0.30) + (tanggungan * 0.20) + (prestasi * 0.15);
+  skor = Math.round(skor);
+
+  let kategori = "";
+  let badge = "";
+  let rekomendasi = "";
+
+  if (skor >= 80) {
+    kategori = "Sangat Layak";
+    badge = "green";
+    rekomendasi = "Mahasiswa sangat direkomendasikan untuk menerima beasiswa.";
+  } else if (skor >= 60) {
+    kategori = "Dipertimbangkan";
+    badge = "yellow";
+    rekomendasi = "Mahasiswa masih layak dipertimbangkan, tetapi perlu verifikasi tambahan.";
+  } else {
+    kategori = "Tidak Layak";
+    badge = "red";
+    rekomendasi = "Mahasiswa belum memenuhi prioritas utama penerima beasiswa.";
+  }
+
+  document.getElementById("hasilFuzzy").innerHTML = `
+    <span class="badge ${badge}">${kategori}</span><br>
+    <b>Skor Kelayakan:</b> ${skor}/100<br>
+    <b>Metode:</b> Fuzzy sederhana berbasis pembobotan variabel<br>
+    <b>Rekomendasi:</b> ${rekomendasi}
+  `;
+}
+
+function diagnosaPakar() {
+  let gejala1 = document.getElementById("gejala1").value;
+  let gejala2 = document.getElementById("gejala2").value;
+  let kondisi = document.getElementById("kondisi").value;
+
+  let diagnosa = "";
+  let solusi = "";
+  let tingkat = "";
+  let badge = "yellow";
+
+  if (gejala1 === "mati_total" && gejala2 === "lampu_mati") {
+    diagnosa = "Kemungkinan kerusakan pada adaptor, charger, baterai, atau motherboard.";
+    solusi = "Coba gunakan charger lain, cek stop kontak, lalu periksa baterai. Jika tetap mati, kemungkinan perlu servis motherboard.";
+    tingkat = "Tinggi";
+    badge = "red";
+  } 
+  else if (gejala1 === "layar_hitam" && gejala2 === "bunyi_beep") {
+    diagnosa = "Kemungkinan RAM bermasalah atau tidak terbaca.";
+    solusi = "Bersihkan RAM, pasang ulang RAM, atau coba ganti slot RAM.";
+    tingkat = "Sedang";
+    badge = "yellow";
+  } 
+  else if (gejala1 === "lemot" && gejala2 === "sering_restart") {
+    diagnosa = "Kemungkinan harddisk/SSD bermasalah atau sistem operasi error.";
+    solusi = "Backup data, cek kesehatan storage, scan virus, atau install ulang sistem operasi.";
+    tingkat = "Sedang";
+    badge = "yellow";
+  } 
+  else if (gejala1 === "panas" && gejala2 === "kipas_berisik") {
+    diagnosa = "Kemungkinan overheat karena debu menumpuk atau thermal paste kering.";
+    solusi = "Bersihkan kipas, ganti thermal paste, dan gunakan cooling pad.";
+    tingkat = "Sedang";
+    badge = "yellow";
+  } 
+  else if (gejala1 === "baterai" && gejala2 === "charger_panas") {
+    diagnosa = "Kemungkinan baterai drop atau adaptor charger bermasalah.";
+    solusi = "Cek kondisi charger, coba adaptor lain, dan kalibrasi baterai.";
+    tingkat = "Sedang";
+    badge = "yellow";
+  } 
+  else if (gejala1 === "wifi") {
+    diagnosa = "Kemungkinan driver WiFi error atau adaptor WiFi bermasalah.";
+    solusi = "Install ulang driver WiFi, restart network adapter, atau gunakan USB WiFi eksternal.";
+    tingkat = "Rendah";
+    badge = "green";
+  } 
+  else if (kondisi === "kena_air") {
+    diagnosa = "Kemungkinan terjadi korsleting atau komponen terkena cairan.";
+    solusi = "Matikan laptop, jangan dicas, keringkan, lalu segera bawa ke teknisi.";
+    tingkat = "Tinggi";
+    badge = "red";
+  } 
+  else if (kondisi === "jatuh") {
+    diagnosa = "Kemungkinan ada komponen longgar atau layar/storage terkena dampak.";
+    solusi = "Periksa layar, storage, RAM, dan konektor internal.";
+    tingkat = "Tinggi";
+    badge = "red";
+  } 
+  else if (kondisi === "update") {
+    diagnosa = "Kemungkinan error pada driver atau sistem operasi.";
+    solusi = "Rollback driver, uninstall aplikasi terakhir, atau gunakan system restore.";
+    tingkat = "Rendah";
+    badge = "green";
+  } 
+  else {
+    diagnosa = "Kerusakan belum dapat dipastikan secara spesifik.";
+    solusi = "Lakukan pengecekan dasar: restart, cek charger, scan virus, dan update driver.";
+    tingkat = "Rendah";
+    badge = "green";
+  }
+
+  document.getElementById("hasilPakar").innerHTML = `
+    <span class="badge ${badge}">Tingkat Kerusakan: ${tingkat}</span><br>
+    <b>Diagnosa:</b> ${diagnosa}<br>
+    <b>Solusi:</b> ${solusi}<br>
+    <b>Metode:</b> Sistem pakar berbasis aturan IF-THEN.
+  `;
+}
+</script>
+
+</body>
+</html>
